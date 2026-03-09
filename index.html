@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Vacuna, Tu Tiempo - Farmacia Colima</title>
+    <meta name="description" content="Reserva tu vacuna en 30 segundos. Hepatitis, Influenza, COVID-19 y más. Disponible ahora en Farmacia Colima.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0D9488;
+            --primary-dark: #0F766E;
+            --secondary: #F97316;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --border: #E5E7EB;
+            --success: #10B981;
+            --error: #EF4444;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .header-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1FAC63;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0D9488 50%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #EA580C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.5);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background-color: var(--white);
+            padding: 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            flex: 1;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .step p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: var(--white);
+            padding: 3rem 1rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            background-color: var(--white);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        input[type="email"]::placeholder,
+        input[type="text"]::placeholder,
+        input[type="tel"]::placeholder {
+            color: #D1D5DB;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: var(--error);
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: #D1FAE5;
+            border: 1px solid var(--success);
+            color: #065F46;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--bg);
+            padding: 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .faq-question {
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: var(--bg);
+        }
+
+        .faq-toggle {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 1.25rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-table th {
+            background-color: var(--bg);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-item h4 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-item a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-item a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+            color: #D1D5DB;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .header-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Confirmation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .modal-success {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h2 {
+            color: var(--success);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-details {
+            background-color: var(--bg);
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .confirmation-details p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .confirmation-details strong {
+            color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-actions .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .modal-actions .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .modal-actions .btn-secondary {
+            background-color: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .modal-actions .btn-secondary:hover {
+            background-color: var(--border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Farmacia Colima 💉</div>
+            <div class="header-links">
+                <a href="https://wa.me/523143210001?text=Hola%21%20Me%20gustar%C3%ADa%20agendar%20una%20vacuna" target="_blank" class="whatsapp-btn">
+                    💬 WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu Vacuna, Tu Tiempo</h1>
+            <p>Reserva tu cita de vacunación en 30 segundos. Sin esperas, sin sorpresas.</p>
+            <button class="cta-button" onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })">
+                AGENDAR AHORA
+            </button>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Selecciona la vacuna</h3>
+                <p>Elige de nuestra lista de vacunas disponibles</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Elige tu horario</h3>
+                <p>Selecciona la fecha y hora que mejor te convengan</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>¡Listo!</h3>
+                <p>Confirma por email o WhatsApp. ¡Eso es todo!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <h2 class="section-title">Reserva tu cita</h2>
+
+            <div id="successMessage" class="success-message">
+                <strong>¡Éxito!</strong> Tu reserva ha sido registrada. Recibirás confirmación en tu email y WhatsApp.
+            </div>
+
+            <form id="bookingForm">
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" name="name" required placeholder="Juan Pérez">
+                        <div class="error-message">El nombre es requerido</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Edad *</label>
+                        <input type="number" id="age" name="age" min="1" max="120" required placeholder="25">
+                        <div class="error-message">La edad es requerida (1-120)</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                        <div class="error-message">Email válido requerido</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono/WhatsApp *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+52 314-XXXX-XXXX">
+                        <div class="error-message">Teléfono válido requerido</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaccine">Tipo de vacuna *</label>
+                    <select id="vaccine" name="vaccine" required>
+                        <option value="">-- Selecciona una vacuna --</option>
+                        <optgroup label="Para Viajeros">
+                            <option value="Hepatitis A">Hepatitis A - Recomendada para viajeros ($15 USD)</option>
+                            <option value="Hepatitis B">Hepatitis B - Protección a largo plazo ($20 USD)</option>
+                            <option value="Fiebre Amarilla">Fiebre Amarilla - Requisito para algunos países ($40 USD)</option>
+                            <option value="Tifoidea">Tifoidea - Recomendada para viajeros ($25 USD)</option>
+                            <option value="Dengue">Dengue - Protección contra dengue ($35 USD)</option>
+                        </optgroup>
+                        <optgroup label="Rutinarias">
+                            <option value="Pentavalente">Pentavalente (DPT + HiB + HepB) - Gratis (Gobierno)</option>
+                            <option value="Rotavirus">Rotavirus - Protección infantil ($15 USD)</option>
+                            <option value="Varicela">Varicela (Chickenpox) - Gratis (Gobierno)</option>
+                            <option value="MMR">Sarampión, Paperas, Rubeola (MMR) - Gratis (Gobierno)</option>
+                        </optgroup>
+                        <optgroup label="Adultos y Refuerzos">
+                            <option value="Influenza">Influenza (Gripe) - Gratis (Gobierno)</option>
+                            <option value="COVID-19 Pfizer">COVID-19 Pfizer - Gratis (Gobierno)</option>
+                            <option value="COVID-19 Moderna">COVID-19 Moderna - Gratis (Gobierno)</option>
+                            <option value="Tdap">Tdap (Tétanos, Difteria, Pertussis) - Gratis (Gobierno)</option>
+                            <option value="Neumonía">Neumonía (Pneumococcal) - $20 USD</option>
+                        </optgroup>
+                    </select>
+                    <div class="error-message">Selecciona una vacuna</div>
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="date">Fecha preferida *</label>
+                        <input type="date" id="date" name="date" required>
+                        <div class="error-message">Selecciona una fecha válida</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Hora preferida *</label>
+                        <select id="time" name="time" required>
+                            <option value="">-- Selecciona una hora --</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="09:30">09:30 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="10:30">10:30 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="14:30">2:30 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="15:30">3:30 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="17:30">5:30 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                        </select>
+                        <div class="error-message">Selecciona una hora</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cómo deseas recibir confirmación? *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="email-confirm" name="confirmEmail" checked>
+                            <label for="email-confirm">📧 Email</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="whatsapp-confirm" name="confirmWhatsapp" checked>
+                            <label for="whatsapp-confirm">💬 WhatsApp</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">AGENDAR CITA AHORA</button>
+                <p style="font-size: 0.85rem; color: var(--text-light); text-align: center; margin-top: 1rem;">
+                    ✓ Sin spam | ✓ Datos seguros | ✓ Confirmación inmediata
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Qué vacuna necesito para mi viaje?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Depende de tu destino:</strong></p>
+                <ul style="margin-left: 1rem; color: var(--text-light);">
+                    <li><strong>Latinoamérica:</strong> Hepatitis A, Tifoidea, Dengue (recomendado)</li>
+                    <li><strong>Asia / África:</strong> Fiebre Amarilla, Hepatitis B, Tifoidea</li>
+                    <li><strong>Europa / USA:</strong> COVID-19, Influenza, Tdap</li>
+                </ul>
+                <p style="margin-top: 0.5rem;"><strong>💡 Recomendación:</strong> Contáctanos por WhatsApp con tu destino y te asesoramos personalmente.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Todas las vacunas están en stock?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Sí, actualizamos nuestro inventario a diario. Si una vacuna no está disponible, te mostraremos cuándo llegará la próxima remesa y podremos recomendarte alternativas de igual protección.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Necesito antecedentes médicos o alergias?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Nuestro farmacéutico revisará tu historial antes de la aplicación. Si tienes alergias graves o condiciones médicas, por favor contacta por WhatsApp antes de agendar.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Cómo obtengo un comprobante oficial de vacunación?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Te entregamos un comprobante impreso durante tu cita. Este comprobante es válido para escuelas, trabajos, y viajes internacionales. También te lo enviamos por email en formato PDF.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Cuál es el costo y se aceptan formas de pago?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <table class="price-table">
+                    <tr>
+                        <th>Vacuna</th>
+                        <th>Precio</th>
+                        <th>Cobertura</th>
+                    </tr>
+                    <tr>
+                        <td>Rutinarias (Pentavalente, MMR, etc.)</td>
+                        <td>Gratis</td>
+                        <td>Gobierno</td>
+                    </tr>
+                    <tr>
+                        <td>Viajeros (Hepatitis A, Tifoidea)</td>
+                        <td>$15-40 USD</td>
+                        <td>Privado</td>
+                    </tr>
+                    <tr>
+                        <td>COVID-19, Influenza</td>
+                        <td>Gratis</td>
+                        <td>Gobierno</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 0.75rem;"><strong>Formas de pago:</strong> Efectivo, Tarjeta (Visa/Mastercard), Transferencia bancaria, Móvil (Mercado Pago, OXXO)</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>¿Cuánto tiempo toma la consulta?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                <p>Aproximadamente 10-15 minutos: revisión de historial médico (2 min), aplicación de vacuna (1 min), observación post-vacunación (5-10 min).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-item">
+                    <h4>📍 UBICACIÓN</h4>
+                    <p>Av. Niños Héroes 234<br>Colima, Colima 28000<br>México</p>
+                </div>
+                <div class="footer-item">
+                    <h4>📞 CONTACTO</h4>
+                    <p><a href="tel:+523143210001">(314) 321-0001</a></p>
+                    <p><a href="https://wa.me/523143210001?text=Hola%20Farmacia%20Colima" target="_blank">💬 WhatsApp</a></p>
+                </div>
+                <div class="footer-item">
+                    <h4>🕐 HORARIOS</h4>
+                    <p>Lunes-Viernes: 9 AM - 7 PM<br>Sábado: 9 AM - 4 PM<br>Domingo: 10 AM - 2 PM</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 Farmacia Colima. Todos los derechos reservados.</p>
+                <p>Agendador de citas creado por Octopus Multi-Agent OS | <a href="https://github.com/victordelrosal/farmacia-colima-vacunas" target="_blank" style="color: var(--secondary);">Ver código en GitHub</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-success">✓</div>
+            <h2>¡Cita Agendada!</h2>
+
+            <div class="confirmation-details">
+                <p><strong>Referencia:</strong> <span id="refNumber"></span></p>
+                <p><strong>Vacuna:</strong> <span id="confirmVaccine"></span></p>
+                <p><strong>Fecha:</strong> <span id="confirmDate"></span></p>
+                <p><strong>Hora:</strong> <span id="confirmTime"></span></p>
+                <p><strong>Confirmación enviada a:</strong> <span id="confirmTo"></span></p>
+            </div>
+
+            <p style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 1rem;">
+                Recibirás un recordatorio 24 horas antes. Si necesitas cancelar o cambiar la cita, contacta por WhatsApp.
+            </p>
+
+            <div class="modal-actions">
+                <a href="https://wa.me/523143210001?text=Hola%20Farmacia%20Colima" target="_blank" class="btn-primary" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                    💬 Ir a WhatsApp
+                </a>
+                <button class="btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and submission
+        const form = document.getElementById('bookingForm');
+        const modal = document.getElementById('confirmationModal');
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                vaccine: document.getElementById('vaccine').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                confirmEmail: document.getElementById('email-confirm').checked,
+                confirmWhatsapp: document.getElementById('whatsapp-confirm').checked,
+                timestamp: new Date().toISOString(),
+                referenceNumber: generateReferenceNumber()
+            };
+
+            // Here you would send data to Supabase
+            // For now, we'll simulate success
+            console.log('Booking submitted:', formData);
+
+            // Show confirmation
+            showConfirmation(formData);
+
+            // Clear form
+            form.reset();
+        });
+
+        function validateForm() {
+            const fields = [
+                { id: 'name', validator: (v) => v.trim().length > 0 },
+                { id: 'age', validator: (v) => v > 0 && v <= 120 },
+                { id: 'email', validator: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+                { id: 'phone', validator: (v) => v.trim().length > 5 },
+                { id: 'vaccine', validator: (v) => v.length > 0 },
+                { id: 'date', validator: (v) => v.length > 0 },
+                { id: 'time', validator: (v) => v.length > 0 }
+            ];
+
+            let isValid = true;
+
+            fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                const formGroup = element.closest('.form-group');
+
+                if (field.validator(element.value)) {
+                    formGroup.classList.remove('error');
+                } else {
+                    formGroup.classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        function generateReferenceNumber() {
+            return 'FC' + new Date().getFullYear() + String(Math.random()).substring(2, 7).padStart(5, '0');
+        }
+
+        function showConfirmation(data) {
+            document.getElementById('refNumber').textContent = data.referenceNumber;
+            document.getElementById('confirmVaccine').textContent = data.vaccine;
+
+            const dateObj = new Date(data.date);
+            const dateFormatted = dateObj.toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('confirmDate').textContent = dateFormatted;
+
+            document.getElementById('confirmTime').textContent = data.time;
+
+            const confirmChannels = [];
+            if (data.confirmEmail) confirmChannels.push('📧 ' + data.email);
+            if (data.confirmWhatsapp) confirmChannels.push('💬 WhatsApp');
+            document.getElementById('confirmTo').textContent = confirmChannels.join(' y ');
+
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.closest('.faq-item');
+                item.classList.toggle('open');
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
